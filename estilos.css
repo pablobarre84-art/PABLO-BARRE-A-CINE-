@@ -34,13 +34,119 @@ body {
     overflow-x: hidden;
 }
 
-/* ===== SIDEBAR (Desktop) ===== */
-.sidebar {
+/* ===== SKIP LINK ===== */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--brown-dark);
+    color: var(--white);
+    padding: .5rem 1rem;
+    border-radius: 0 0 6px 6px;
+    z-index: 999;
+    text-decoration: none;
+    transition: top .2s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* ===== HEADER ===== */
+.header {
     position: fixed;
     top: 0;
     left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--white);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    padding: .6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-nav {
+    display: flex;
+    gap: .25rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-shrink: 1;
+}
+.header-nav::-webkit-scrollbar { display: none; }
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: .85rem;
+    font-weight: 500;
+    padding: .4rem .8rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+.header-nav a:hover,
+.header-nav a:focus {
+    background: var(--gold);
+    color: var(--white);
+}
+.header-nav a:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 2px;
+}
+
+.header-search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--cream);
+    border: 1px solid rgba(0,0,0,.1);
+    border-radius: 20px;
+    padding: .3rem .6rem;
+    gap: .3rem;
+}
+.header-search:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(190,149,86,.25);
+}
+.header-search input {
+    border: none;
+    background: transparent;
+    font-size: .85rem;
+    width: 120px;
+    outline: none;
+    color: var(--text);
+}
+.header-search input::placeholder { color: var(--text-light); }
+.header-search button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    padding: .2rem;
+    display: flex;
+    align-items: center;
+}
+.header-search button:hover { color: var(--gold-dark); }
+
+/* ===== LAYOUT FLEX ===== */
+.layout {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    padding-top: 52px;
+}
+
+/* ===== SIDEBAR (Desktop) ===== */
+.sidebar {
+    position: sticky;
+    top: 52px;
     width: var(--sidebar-w);
-    height: 100vh;
+    min-width: var(--sidebar-w);
+    height: calc(100vh - 52px);
     padding: 3rem 2rem;
     background: linear-gradient(160deg, var(--gold) 0%, var(--gold-dark) 100%);
     color: var(--brown-dark);
@@ -49,6 +155,7 @@ body {
     flex-direction: column;
     border-right: 1px solid rgba(0,0,0,.06);
     z-index: 100;
+    order: 1;
 }
 
 .info .name {
@@ -56,7 +163,6 @@ body {
     font-weight: 700;
     color: var(--brown-dark);
     letter-spacing: .02em;
-    margin: 0;
 }
 
 .info .rol {
@@ -104,9 +210,11 @@ body {
 }
 
 .icon {
-    font-size: .95rem;
     width: 1.5rem;
-    text-align: center;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
 }
 
@@ -139,10 +247,10 @@ body {
 
 /* ===== CONTENIDO PRINCIPAL ===== */
 .content {
-    margin-left: var(--sidebar-w);
+    flex: 1;
     padding: 4rem 5rem;
     max-width: 900px;
-    min-height: 100vh;
+    order: 2;
 }
 
 /* ===== HERO ===== */
@@ -314,6 +422,10 @@ body {
 }
 
 /* ===== TRABAJOS ===== */
+.works {
+    margin-bottom: 3.5rem;
+}
+
 .works-list {
     list-style: none;
     padding: 0;
@@ -369,14 +481,20 @@ body {
 
 /* ===== MÓVIL (< 768px) ===== */
 @media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
     .sidebar {
         position: relative;
+        top: 0;
         width: 100%;
+        min-width: 0;
         height: auto;
-        flex-direction: column;
-        padding: 2rem 1.5rem;
+        order: 2;
         border-right: none;
-        border-bottom: 1px solid rgba(0,0,0,.06);
+        border-top: 1px solid rgba(0,0,0,.06);
+        padding: 2rem 1.5rem;
     }
 
     .sidebar hr {
@@ -393,9 +511,18 @@ body {
     }
 
     .content {
+        order: 1;
         margin-left: 0;
         padding: 2rem 1.5rem;
         max-width: 100%;
+    }
+
+    .header {
+        padding: .5rem .75rem;
+    }
+
+    .header-search input {
+        width: 90px;
     }
 
     .hero {
@@ -462,6 +589,15 @@ body {
 
     .content {
         padding: 1.5rem 1rem;
+    }
+
+    .header-search input {
+        width: 70px;
+    }
+
+    .header-nav a {
+        font-size: .78rem;
+        padding: .35rem .6rem;
     }
 
     .hero-title {
