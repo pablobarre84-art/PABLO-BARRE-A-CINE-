@@ -101,6 +101,10 @@
         </section>
 
     </main>
-
+<script>
+  const designWidth = 1000; // ancho base de tu diseño
+  const factor = screen.width / designWidth;
+  document.getElementById('site').style.transform = 'scale(' + factor + ')';
+</script>
 </body>
 </html>                                              
