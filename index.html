@@ -8,104 +8,182 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="./logopablo.png"> 
+    <link rel="icon" type="image/png" href="./logopablo.png">
 </head>
 <body>
-    
-    <aside class="sidebar">
-            <div class="info">
-                <h1 class="name">Pablo Barreña</h1>
-                <p class="rol">Actor · Cantante · Leioa</p>
-            </div>
-        </div>
 
-        <hr>
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-        <section class="contact">
-            <h3>Contacto</h3>
-            <a href="tel:+34688685284" class="item">
-                <span class="icon"></span> +34 688 68 52 84
-            </a>
-            <a href="mailto:pablobarre84@gmail.com" class="item">
-                <span class="icon"></span> pablobarre84@gmail.com
-            </a>
-            <span class="item">
-                <span class="icon"></span> Leioa, Bizkaia
-            </span>
-        </section>
+  <header class="header" role="banner">
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="#galeria">Galería</a>
+      <a href="#reel">Reel</a>
+      <a href="#biografia">Biografía</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <form class="header-search" role="search" aria-label="Buscar sección">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar sección…"
+        aria-label="Buscar sección de la página"
+        autocomplete="off"
+      >
+      <button type="submit" aria-label="Buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </form>
+  </header>
+>
+  <div class="layout">
 
-        <section class="socials">
-            <h3>Redes</h3>
-            <a href="https://www.instagram.com/pablo.barree" target="_blank" title="Instagram" class="social-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="2" width="20" height="20" rx="5"/>
-                    <circle cx="12" cy="12" r="5"/>
-                    <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
-                </svg>
-            </a>
-        </section>
-
-        <footer class="sidebar-footer">
-            <small>© 2026 Pablo Barreña</small>
-        </footer>
+    <aside class="sidebar" id="contacto" role="complementary" aria-label="Información de contacto">
+      <div class="info">
+        <h1 class="name">Pablo Barreña</h1>
+        <p class="rol">Actor · Cantante · Leioa</p>
+      </div>
+      <hr>
+      <section class="contact">
+        <h3>Contacto</h3>
+        <a href="tel:+34688685284" class="item">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span> +34 688 68 52 84
+        </a>
+        <a href="mailto:pablobarre84@gmail.com" class="item">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </span> pablobarre84@gmail.com
+        </a>
+        <span class="item">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span> Leioa, Bizkaia
+        </span>
+      </section>
+      <section class="socials">
+        <h3>Redes</h3>
+        <a href="https://www.instagram.com/pablo.barree" target="_blank" title="Instagram" class="social-btn" aria-label="Instagram de Pablo Barreña">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </section>
+      <footer class="sidebar-footer">
+        <small>© 2026 Pablo Barreña</small>
+      </footer>
     </aside>
 
-    <main class="content">
+    <main class="content" id="main-content" role="main">
+      <header class="hero">
+        <h1 class="hero-title">PABLO BARREÑA</h1>
+        <p class="hero-subtitle">Actor · Cantante · Leioa · Castellano &amp; Euskera</p>
+      </header>
 
-        <header class="hero">
-            <h1 class="hero-title">PABLO BARREÑA</h1>
-            <p class="hero-subtitle">Actor · Cantante · Leioa · Castellano & Euskera</p>
-        </header>
-        <section class="gallery">
-    <h2>Galería</h2>
-    <div class="gallery-grid">
-        <img src="./foto1.jpeg" alt="pablofoto">
-        <img src="./foto2.jpeg" alt="pablofoto">   
-    </div>
-</section>   
+      <section class="gallery" id="galeria" aria-labelledby="galeria-title">
+        <h2 id="galeria-title">Galería</h2>
+        <div class="gallery-grid">
+          <img src="./foto1.jpeg" alt="Pablo Barreña, foto 1">
+          <img src="./foto2.jpeg" alt="Pablo Barreña, foto 2">
+        </div>
+      </section>
 
-        <section class="showreel">
-            <h2>REEL</h2>
-            <div class="video-wrapper">
-                <a href="https://youtu.be/r0-vgb-WrIc?is=F4jODBfuIgWOhyrP" target="_blank" class="video-placeholder">
-                    <img src="https://imgs.search.brave.com/yxbnhGY4OY2XsIzTn8YbV8k2RmeTcl0-aJ5nuyrFHL8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvaGQvZGFy/ay1icm93bi0xOTIw/LXgtMTA4MC13YWxs/cGFwZXItanpqYXY2/ajUwMmFvdWx6NS5q/cGc" alt="Pablo Barreña" class="video-thumb">
-                    <span class="play-btn">▶</span>
-                </a>
-            </div>
-        </section>
+      <section class="showreel" id="reel" aria-labelledby="reel-title">
+        <h2 id="reel-title">Reel</h2>
+        <div class="video-wrapper">
+          <a href="https://youtu.be/r0-vgb-WrIc" target="_blank" class="video-placeholder" aria-label="Ver reel en YouTube">
+            <img src="https://imgs.search.brave.com/FPvKiVpZfEG836XzEtzfbnpNsx_W8NYfNzpmIl4Rou4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvaGQvZGFy/ay1icm93bi0xOTIw/LXgtMTA4MC13YWxs/cGFwZXItOTMzd3d0/MXFyZm0xNXZnOS5q/cGc" alt="Miniatura del reel de Pablo Barreña" class="video-thumb">
+            <span class="play-btn" aria-hidden="true">▶</span>
+          </a>
+        </div>
+      </section>
 
-        <section class="bio">
-            <h2>Biografía</h2>
-            <p>
-                <strong>Pablo Barreña Febrero</strong>, 24 años, nacido el 25 de marzo de 2002 en Leioa, Bizkaia.
-                Actor y cantante formado en la <strong>Escuela de Cine del País Vasco (ECPV) en Deusto</strong> durante 3 años.
-            </p>
-            <p>
-                Realicé mi reel en Madrid con la compañía <strong>La Masía Reels</strong>. Canto y escribo mis propias canciones.
-                He hecho clases de canto y  de guitarra en el Conservatorio de Leioa durante 4 años, y he sido <br> 
-                miembro del Coro San Juan Bautista de Leioa.
-            </p>
-            <p>
-                Hablo castellano y euskera (B2). Antes de graduarme en Interpretación ante la Cámara,
-                trabajé teatro desde pequeño en el Teatro de Getxo y más tarde en <strong>Utopían</strong> (Algorta).
-            </p>
-        </section>
+      <section class="bio" id="biografia" aria-labelledby="bio-title">
+        <h2 id="bio-title">Biografía</h2>
+        <p><strong>Pablo Barreña Febrero</strong>, 24 años, nacido el 25 de marzo de 2002 en Leioa, Bizkaia. Actor y cantante formado en la <strong>Escuela de Cine del País Vasco (ECPV) en Deusto</strong> durante 3 años.</p>
+        <p>Realicé mi reel en Madrid con la compañía <strong>La Masía Reels</strong>. Canto y escribo mis propias canciones. He hecho clases de canto y de guitarra en el Conservatorio de Leioa durante 4 años, y he sido miembro del Coro San Juan Bautista de Leioa.</p>
+        <p>Hablo castellano y euskera (B2). Antes de graduarme en Interpretación ante la Cámara, trabajé teatro desde pequeño en el Teatro de Getxo y más tarde en <strong>Utopían</strong> (Algorta).</p>
+      </section>
 
-        <section class="works">
-            <h2>Trabajos Destacados</h2>
-            <ul class="works-list">
-                <li>
-                    <span class="year">2025</span>
-                    <span class="title">Reel — La Masía Reels</span>
-                </li>
-            </ul>
-        </section>
-
+      <section class="works" id="trabajos" aria-labelledby="works-title">
+        <h2 id="works-title">Trabajos Destacados</h2>
+        <ul class="works-list">
+          <li>
+            <span class="year">2025</span>
+            <span class="title">Reel — La Masía Reels</span>
+          </li>
+        </ul>
+      </section>
     </main>
-<script>
-  const designWidth = 1000; // ancho base de tu diseño
-  const factor = screen.width / designWidth;
-  document.getElementById('site').style.transform = 'scale(' + factor + ')';
-</script>
+  </div>
+
+  <script>
+    const secciones = {
+      'galería': '#galeria',
+      'galeria': '#galeria',
+      'foto': '#galeria',
+      'fotos': '#galeria',
+      'reel': '#reel',
+      'showreel': '#reel',
+      'video': '#reel',
+      'biografía': '#biografia',
+      'biografia': '#biografia',
+      'bio': '#biografia',
+      'trabajos': '#trabajos',
+      'destacados': '#trabajos',
+      'contacto': '#contacto',
+      'teléfono': '#contacto',
+      'telefono': '#contacto',
+      'email': '#contacto',
+      'correo': '#contacto',
+      'instagram': '#contacto',
+      'redes': '#contacto',
+      'pablo': '#biografia',
+      'barreña': '#biografia',
+      'barrena': '#biografia'
+    };
+
+    const input = document.getElementById('search-input');
+    const form = input.closest('form');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim().toLowerCase();
+      const target = secciones[q];
+      if (target) {
+        document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+      } else {
+        const all = document.querySelectorAll('h2, h3, .title, .item');
+        for (const el of all) {
+          if (el.textContent.toLowerCase().includes(q)) {
+            el.closest('section, aside, .works').scrollIntoView({ behavior: 'smooth' });
+            break;
+          }
+        }
+      }
+      input.value = '';
+    });
+
+    document.querySelectorAll('.header-nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector(link.hash).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
 </body>
-</html>                                              
+</html>                                   
